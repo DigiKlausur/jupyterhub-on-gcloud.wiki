@@ -14,20 +14,18 @@ Created Freitag 21 September 2018
   * IP external
     * Create reserved static ip
     * Attach static ip to the instance
-2. On the instance
-	a. Install nginx
 
-*sudo apt install nginx
-
-b. Install certbot
-	1. Go to: <https://certbot.eff.org/lets-encrypt/debianstretch-nginx>
-	2. Install: sudo apt-get install python-certbot-nginx -t stretch-backports
-	3. Obtain ssl certificate (got certbot url)
-		* sudo certbot certonly --authenticator standalone --pre-hook "nginx -s stop" --post-hook "nginx"
-		* Configure let's encript
-			* cd [/etc/letsencrypt](file:///etc/letsencrypt)
-				* sudo chmod 777 -R archive/
-				* sudo chmod 777 -R live/
+* On the instance
+  * Install nginx: sudo apt install nginx
+  * Install certbot
+    * Go to: <https://certbot.eff.org/lets-encrypt/debianstretch-nginx>
+    * Install: sudo apt-get install python-certbot-nginx -t stretch-backports
+    * Obtain ssl certificate (got certbot url)
+        * sudo certbot certonly --authenticator standalone --pre-hook "nginx -s stop" --post-hook "nginx"
+	* Configure let's encript
+	* cd [/etc/letsencrypt](file:///etc/letsencrypt)
+	* sudo chmod 777 -R archive/
+	* sudo chmod 777 -R live/
 c. Shutdown pc, and configure cloud dns in gcloud and in your dns provider
 	1. In your dns provider
 		a. Add A record in the name server that points to your ip address
