@@ -3,7 +3,7 @@ Installation
 Created Freitag 21 September 2018
 
 
-1. Create instance on google vm
+* Create instance on google vm
 	a. VM Instance
 		1. Change server to euroep-west1-b
 		2. Costumize cpu and memory
