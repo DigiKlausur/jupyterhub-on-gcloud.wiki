@@ -5,7 +5,7 @@ Created Freitag 21 September 2018
 
 * Create instance on google vm
   * VM Instance
-    * Change server to euroep-west1-b
+    * Change server to europe-west1-b
     * Costumize cpu and memory
     * Choose boot disk and change the disk size
     * Firewall: allow http and https traffic
@@ -26,13 +26,13 @@ Created Freitag 21 September 2018
 	* cd [/etc/letsencrypt](file:///etc/letsencrypt)
 	* sudo chmod 777 -R archive/
 	* sudo chmod 777 -R live/
-c. Shutdown pc, and configure cloud dns in gcloud and in your dns provider
-	1. In your dns provider
-		a. Add A record in the name server that points to your ip address
-	2. In google dns cloud
-		a. Create zone and add your domain and your name server (A, NS and CNAME record)
-d. Create cookie secret, proxy auth token and dhparam.pem for jupyterhub 
-	1. Create cookie secret
+    * Shutdown pc, and configure cloud dns in gcloud and in your dns provider
+      * In your dns provider
+      * Add A record in the name server that points to your ip address
+      * In google dns cloud
+        * Create zone and add your domain and your name server (A, NS and CNAME record)
+  * Create cookie secret, proxy auth token and dhparam.pem for jupyterhub 
+    * Create cookie secret
 		* mkdir /srv/jupyterhub
 		* cd [/srv/](file:///srv) jupyterhub
 		* sudo touch jupyterhub_cookie_secret
@@ -40,52 +40,52 @@ d. Create cookie secret, proxy auth token and dhparam.pem for jupyterhub
 		* sudo chmod g+rw jupyterhub_cookie_secret
 		* sudo openssl rand -hex 32 > jupyterhub_cookie_secret
 		* sudo chmod 600 jupyterhub_cookie_secret
-	2. Create proxy auth token
+    * Create proxy auth token
 		* cd [/srv/jupyterhub](file:///srv/jupyterhub)
 		* sudo touch proxy_auth_token
 		* sudo chown :sudo proxy_auth_token
 		* sudo chmod g+rw proxy_auth_token
 		* sudo openssl rand -hex 32 > proxy_auth_token
 		* sudo chmod 600 proxy_auth_token
-	3. Generate dhparam.pem 
+    * Generate dhparam.pem 
 		* cd [/etc/nginx](file:///etc/nginx)
 		* sudo touch dhparam.pem
 		* sudo chown :sudo dhparam.pem
 		* sudo chmod g+rw dhparam.pem
 		* sudo openssl dhparam -out /etc/nginx/ssl/dhparam.pem 2048
 		* sudo chmod 600 dhparam.pem
-e. Modify nginx config (go to repo)
-	1. Modify nginx config (by default it's the same as in repository)
-	2. Modify /etc/nginx/sites-enabled/default
-f. Install jupyterhub: <https://jupyterhub.readthedocs.io/en/stable/quickstart.html>
-	5. Install python 3.5: no greater than 3.5, otherwise ot will break nodejs,npm
-	6. Install pip3: sudo apt install python3-pip
-	7. Install nodejs: <https://nodejs.org/en/download/package-manager/>
-	8. Install jupyter notebook: sudo pip3 install jupyter
-	9. Install jupyterhub
-		a. sudo python3 -m pip install jupyterhub
-		b. sudo npm install -g configurable-http-proxy
-		c. sudo python3 -m pip install notebook
-	10. Install systemd spawner: <https://github.com/jupyterhub/systemdspawner>
-g. Install nbgrader
-	1. Global install  + assignment list
-		a. pip3 install nbgrader
-		b. jupyter serverextension enable --system --py nbgrader
-		c. jupyter nbextension install --system --py nbgrader --overwrite
-		d. jupyter nbextension enable --sys-prefix assignment_list/main --section=tree
-		e. jupyter serverextension enable --sys-prefix nbgrader.server_extensions.assignment_list
-		f. Extensions
-			1. pip3 install jupyterlab
-			2. jupyter labextension install jupyterlab-drawio
-			3. Contrib
+  * Modify nginx config
+    * Modify nginx config 
+    * Modify /etc/nginx/sites-enabled/default (replace with your domain name)
+  * Install jupyterhub: <https://jupyterhub.readthedocs.io/en/stable/quickstart.html>
+    * Install python 3.5: no greater than 3.5, otherwise ot will break nodejs,npm
+    * Install pip3: sudo apt install python3-pip
+    * Install nodejs: <https://nodejs.org/en/download/package-manager/>
+    * Install jupyter notebook: sudo pip3 install jupyter
+    * Install jupyterhub
+		* sudo python3 -m pip install jupyterhub
+		* sudo npm install -g configurable-http-proxy
+		* sudo python3 -m pip install notebook
+    * Install systemd spawner: <https://github.com/jupyterhub/systemdspawner>
+  * Install nbgrader
+	* Global install  + assignment list
+		* pip3 install nbgrader
+		* jupyter serverextension enable --system --py nbgrader
+		* jupyter nbextension install --system --py nbgrader --overwrite
+		* jupyter nbextension enable --sys-prefix assignment_list/main --section=tree
+		* jupyter serverextension enable --sys-prefix nbgrader.server_extensions.assignment_list
+		* Extensions
+			* pip3 install jupyterlab
+			* jupyter labextension install jupyterlab-drawio
+			* Contrib
 				* pip install jupyter_contrib_nbextensions
 				* jupyter contrib nbextension install --sys-prefix
 				* enable contrib extensions:
 					* jupyter nbextension enable --sys-prefix codefolding/main
 					* jupyter nbextension enable --sys-prefix nbTranslate/main 
 					* jupyter nbextension enable --user codefolding/main
-			4. RISE (presentation)
+			* RISE (presentation)
 				a. <ttps://github.com/damianavila/RISE>
-	2. Instructor only (local)
-		a. jupyter nbextension enable --user --py nbgrader
+	* Instructor only (local)
+		* jupyter nbextension enable --user --py nbgrader
 
