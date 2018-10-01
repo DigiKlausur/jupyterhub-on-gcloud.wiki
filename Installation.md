@@ -55,8 +55,8 @@ Created Freitag 21 September 2018
 		* sudo openssl dhparam -out /etc/nginx/ssl/dhparam.pem 2048
 		* sudo chmod 600 dhparam.pem
   * Modify nginx config
-    * Modify nginx config 
-    * Modify /etc/nginx/sites-enabled/default (replace with your domain name)
+    * Modify nginx config or copy role/nginx/nginx.conf
+    * Modify /etc/nginx/sites-enabled/default and copy the configuration as in role/nginx/sites-enabled/default (replace with your domain name)
   * Install jupyterhub: <https://jupyterhub.readthedocs.io/en/stable/quickstart.html>
     * Install python 3.5: no greater than 3.5, otherwise it will break nodejs and npm
     * Install pip3: sudo apt install python3-pip
