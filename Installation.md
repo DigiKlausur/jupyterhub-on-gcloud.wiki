@@ -58,7 +58,7 @@ Created Freitag 21 September 2018
     * Modify nginx config 
     * Modify /etc/nginx/sites-enabled/default (replace with your domain name)
   * Install jupyterhub: <https://jupyterhub.readthedocs.io/en/stable/quickstart.html>
-    * Install python 3.5: no greater than 3.5, otherwise ot will break nodejs,npm
+    * Install python 3.5: no greater than 3.5, otherwise it will break nodejs and npm
     * Install pip3: sudo apt install python3-pip
     * Install nodejs: <https://nodejs.org/en/download/package-manager/>
     * Install jupyter notebook: sudo pip3 install jupyter
