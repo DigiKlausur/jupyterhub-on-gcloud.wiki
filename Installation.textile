@@ -4,16 +4,16 @@ Created Freitag 21 September 2018
 
 
 * Create instance on google vm
-	a. VM Instance
-		1. Change server to euroep-west1-b
-		2. Costumize cpu and memory
-		3. Choose boot disk and change the disk size
-		4. Firewall: allow http and https traffic
-	b. Snapshot
-		1. Create a snapshot
-	c. IP external
-		1. Create reserved static ip
-		2. Attach static ip to the instance
+  * VM Instance
+    * Change server to euroep-west1-b
+    * Costumize cpu and memory
+    * Choose boot disk and change the disk size
+    * Firewall: allow http and https traffic
+  * Snapshot
+    * Create a snapshot for backup
+  * IP external
+    * Create reserved static ip
+    * Attach static ip to the instance
 2. On the instance
 	a. Install nginx
 
