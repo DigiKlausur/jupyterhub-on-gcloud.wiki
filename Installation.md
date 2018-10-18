@@ -83,7 +83,7 @@ Created Freitag 21 September 2018
 				* enable contrib extensions:
 					* jupyter nbextension enable --sys-prefix codefolding/main
 					* jupyter nbextension enable --sys-prefix nbTranslate/main 
-                                        * jupyter nbextension enable --sys-prefix collapsible_headings/main
+					* jupyter nbextension enable --sys-prefix collapsible_headings/main
 			* RISE (presentation)
 				a. <ttps://github.com/damianavila/RISE>
 	* Instructor only (local)
