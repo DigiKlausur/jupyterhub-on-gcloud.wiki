@@ -78,12 +78,12 @@ Created Freitag 21 September 2018
 			* pip3 install jupyterlab
 			* jupyter labextension install jupyterlab-drawio
 			* Contrib
-				* pip install jupyter_contrib_nbextensions
+				* pip3 install jupyter_contrib_nbextensions
 				* jupyter contrib nbextension install --sys-prefix
 				* enable contrib extensions:
 					* jupyter nbextension enable --sys-prefix codefolding/main
 					* jupyter nbextension enable --sys-prefix nbTranslate/main 
-					* jupyter nbextension enable --user codefolding/main
+                                        * jupyter nbextension enable --sys-prefix collapsible_headings/main
 			* RISE (presentation)
 				a. <ttps://github.com/damianavila/RISE>
 	* Instructor only (local)
